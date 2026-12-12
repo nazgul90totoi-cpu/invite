@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9ed">
+<title>Акылайдын жентек тоюна чакыруу</title>
+<style>
+:root{--pink:#e9a9bd;--deep:#98566e;--gold:#c6a15a;--cream:#fffaf5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#704c50;
+ background:radial-gradient(circle at 20% 10%,#fff 0,#fbeef1 38%,#f2dfd3 100%);overflow-x:hidden}
+button{font:inherit}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px 14px}
+#intro{flex-direction:column;text-align:center;gap:20px;position:relative;overflow:hidden}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff8d8aa,transparent 48%)}
+.intro-title{z-index:1;font-size:clamp(25px,7vw,38px);color:#936273;text-shadow:0 2px 12px #fff}
+.box-wrap{z-index:1;width:min(78vw,330px);height:230px;perspective:900px;position:relative;margin:18px 0 8px}
+.gift{position:absolute;left:5%;right:5%;bottom:8px;height:145px;background:linear-gradient(145deg,#fff9ed,#e6c9a6);border:3px solid #d5b777;border-radius:12px 12px 20px 20px;box-shadow:0 18px 35px #8b6a4940}
+.gift:before{content:"";position:absolute;inset:0 43%;background:linear-gradient(90deg,#f5d8df,#fff0f2,#dba9b5);border-left:1px solid #d3ad7b;border-right:1px solid #d3ad7b}
+.lid{position:absolute;z-index:3;left:0;right:0;top:35px;height:65px;border:3px solid #d5b777;border-radius:9px;background:linear-gradient(#fffdf5,#e8d5bb);transform-origin:10% 100%;box-shadow:0 8px 15px #755a3d30}
+.lid:after{content:"";position:absolute;left:50%;top:10px;width:36px;height:28px;transform:translateX(-50%);border:3px solid #c6a15a;border-radius:50% 50% 45% 45%}
+.bow{position:absolute;z-index:4;top:15px;left:50%;width:90px;height:45px;transform:translateX(-50%)}
+.bow:before,.bow:after{content:"";position:absolute;width:42px;height:34px;border:4px solid #d6ad73;background:#f5d9df;border-radius:80% 20% 80% 20%}
+.bow:before{left:0;transform:rotate(22deg)}.bow:after{right:0;transform:scaleX(-1) rotate(22deg)}
+.open .lid{animation:openLid 1.6s ease forwards}
+@keyframes openLid{to{transform:rotate(-58deg) translateY(-35px) translateX(-18px)}}
+.spark{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#eacb7d 1px,transparent 2px);background-size:44px 44px,67px 67px;opacity:0}
+.open .spark{animation:shine 3s ease forwards}
+@keyframes shine{0%{opacity:0;transform:scale(.7)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.primary{z-index:2;border:1px solid #c9a36b;border-radius:999px;padding:14px 28px;background:linear-gradient(120deg,#fff8ed,#e9bdc9);color:#774b5d;font-weight:bold;box-shadow:0 8px 22px #8f637033;cursor:pointer}
+.hint{z-index:2;font-size:14px;color:#946f78}
+#invite{display:none;max-width:620px;margin:auto}
+#invite.show{display:block;animation:rise 1.1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:none}}
+.card{position:relative;background:linear-gradient(145deg,#fffdf8,#fff3f5);border:3px double var(--gold);border-radius:22px;padding:14px;box-shadow:0 18px 50px #8a5d6340;overflow:hidden}
+.card:before{content:"✿  ❀  ✿  ❀  ✿";display:block;text-align:center;color:#d5a6ae;letter-spacing:9px;font-size:19px;margin:2px 0 10px}
+.photo-frame{border:5px solid #d4b477;border-radius:18px;padding:5px;background:#fff;box-shadow:inset 0 0 0 2px #f3dfe3}
+.photo-frame img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:11px}
+h1{font-size:clamp(27px,7vw,42px);color:#a45e78;text-align:center;margin:17px 0 6px}
+.subtitle{text-align:center;color:#b28a52;font-size:17px;letter-spacing:2px;margin:0 0 14px}
+.poem{text-align:center;line-height:1.65;font-size:clamp(17px,4.3vw,21px);padding:12px 4px;color:#805763}
+.details{text-align:center;border-top:1px solid #dfc58f;border-bottom:1px solid #dfc58f;padding:14px 5px;margin:12px 0;line-height:1.8;font-size:18px}
+.invite-text{text-align:center;line-height:1.65;font-size:17px;padding:5px 8px}
+.host{text-align:center;font-size:20px;color:#9a6175;font-weight:bold;margin:13px 0 4px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0 0}
+.small{border:1px solid #c9a36b;border-radius:999px;padding:10px 16px;background:#fff8f2;color:#805763;cursor:pointer}
+.footer{text-align:center;color:#b28a52;font-size:20px;letter-spacing:5px;margin:12px}
+@media(min-width:700px){.photo-frame img{max-height:560px}}
+</style>
+</head>
+<body>
+<section id="intro" class="screen">
+ <div class="glow"></div><div class="spark"></div>
+ <div class="intro-title">Сиздерге өзгөчө чакыруу…</div>
+ <div class="box-wrap" id="box">
+  <div class="gift"></div><div class="lid"></div><div class="bow"></div>
+ </div>
+ <button class="primary" id="openBtn">Чакырууну ачуу</button>
+ <div class="hint">Кутучаны ачып, кубанычыбызга ортоктош болуңуздар</div>
+</section>
+
+<main id="invite" class="screen">
+ <article class="card">
+  <div class="photo-frame"><img src="card.jpg" alt="Акылайдын кооздолгон сүрөтү"></div>
+  <h1>Акылайдын</h1>
+  <p class="subtitle">ЖЕНТЕК ТОЮНА ЧАКЫРУУ</p>
+  <div class="poem" id="poem">
+   Үч уулдан соң тилеген кыз келди,<br>
+   Үйүбүзгө шаттык, бакыт алып келди.<br>
+   Акылдуу, адептүү кыз болуп чоңойсун,<br>
+   Ата-эненин сыймыгы болуп жайнасын!
+  </div>
+  <div class="details">
+   <strong>19-декабрь</strong><br>
+   Саат <strong>17:00</strong>
+  </div>
+  <div class="invite-text">
+   Сиздерди кызыбыз Акылайдын жентек тоюнун кадырлуу коногу болуп,
+   кубанычыбызга ортоктош болууга чакырабыз.<br><br>
+   Тоюбузга күбө болуп, кубанычыбызды тең бөлүшүп,
+   сыйлуу коногубуз болуп кетиңиздер!
+  </div>
+  <div class="host">Той ээлери: Элдияр, Назгүл</div>
+  <div class="footer">✿ ❀ ✿</div>
+ </article>
+ <div class="controls">
+  <button class="small" id="muteBtn">Үндү өчүрүү</button>
+  <button class="small" id="restartBtn">Ырды башынан угуу</button>
+ </div>
+</main>
+
+<audio id="music" src="balapanym.mp3" preload="auto"></audio>
+<script>
+const openBtn=document.getElementById('openBtn');
+const intro=document.getElementById('intro');
+const box=document.getElementById('box');
+const invite=document.getElementById('invite');
+const music=document.getElementById('music');
+const muteBtn=document.getElementById('muteBtn');
+const restartBtn=document.getElementById('restartBtn');
+let muted=false;
+
+function speakLine(text, rate=0.88){
+  return new Promise(resolve=>{
+    if(!('speechSynthesis' in window)){resolve();return;}
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ky-KG'; u.rate=rate; u.pitch=1;
+    u.onend=resolve; u.onerror=resolve;
+    window.speechSynthesis.speak(u);
+  });
+}
+async function narrate(){
+  // Браузерде кыргызча үн жок болсо, түзмөктөгү жеткиликтүү үн колдонулат.
+  await speakLine('Үч уулдан соң тилеген кыз келди, Үйүбүзгө шаттык, бакыт алып келди.');
+  await speakLine('Акылдуу, адептүү кыз болуп чоңойсун, Ата-эненин сыймыгы болуп жайнасын.');
+}
+openBtn.addEventListener('click',async()=>{
+  openBtn.disabled=true;
+  box.classList.add('open'); intro.classList.add('open');
+  music.currentTime=32;
+  music.volume=0.75;
+  try{await music.play();}catch(e){/* Колдонуучу аудиону кайра баскычтан иштете алат. */}
+  setTimeout(()=>{
+    intro.style.display='none';
+    invite.classList.add('show');
+    narrate();
+  },1700);
+});
+muteBtn.addEventListener('click',()=>{
+  muted=!muted; music.muted=muted;
+  muteBtn.textContent=muted?'Үндү күйгүзүү':'Үндү өчүрүү';
+});
+restartBtn.addEventListener('click',async()=>{
+  music.currentTime=0; music.muted=false; muted=false;
+  muteBtn.textContent='Үндү өчүрүү';
+  try{await music.play();}catch(e){}
+});
+</script>
+</body>
+</html>
